@@ -1,0 +1,97 @@
+:root {
+    --bg-color: #000000;
+    --text-color: #EDEDED;
+    --accent-red: #AA0000;
+    --font-mono: 'Courier New', Courier, monospace;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: var(--font-mono);
+    overflow-x: hidden;
+}
+
+/* HUD Navigation */
+#hud-nav {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    z-index: 1000;
+    text-align: right;
+}
+
+#hud-nav a {
+    display: block;
+    color: var(--text-color);
+    text-decoration: none;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+}
+
+/* Page Sections */
+.screen {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+/* THE TUNNEL - FIXED LAYOUT */
+#tunnel {
+    display: flex;
+    flex-direction: column; /* Forces vertical flow */
+    align-items: center;
+    gap: 300px; /* Huge gap ensures NO overlapping */
+    padding-bottom: 200px;
+}
+
+.vision-wrapper {
+    width: 90%;
+    max-width: 800px;
+    position: relative; /* Contain children */
+}
+
+/* THE HOVER STACK */
+.image-container {
+    position: relative;
+    width: 100%;
+    background: #0a0a0a;
+}
+
+.source-img {
+    width: 100%;
+    height: auto;
+    display: block;
+    position: relative; /* This sets the height for the container */
+    z-index: 1;
+    filter: brightness(0.5);
+}
+
+.vision-img {
+    width: 100%;
+    height: auto;
+    display: block;
+    position: absolute; /* Sits perfectly on top of source */
+    top: 0;
+    left: 0;
+    z-index: 2;
+    transition: opacity 0.1s ease-in-out;
+}
+
+/* Reveal logic */
+.image-container:hover .vision-img {
+    opacity: 0;
+}
+
+.caption {
+    margin-top: 15px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #444;
+    text-align: left;
+}
