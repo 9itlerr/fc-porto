@@ -9,11 +9,15 @@
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Sora:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body data-contact-email="your-email@example.com">
     <div class="noise-layer" aria-hidden="true"></div>
 
     <header class="hud">
         <p class="hud-title">RED TUNNEL ARCHIVE</p>
+        <div class="hud-links" aria-label="Quick pages">
+            <button class="hud-link" id="hud-open-artworks" type="button">ARTWORKS</button>
+            <button class="hud-link" id="hud-open-contact" type="button">CONTACT PAGE</button>
+        </div>
         <div class="hud-meta">
             <span>DEPTH <strong id="depth-counter">00000</strong></span>
             <span>FRAME <strong id="frame-counter">01</strong>/<strong id="frame-total">00</strong></span>
@@ -26,6 +30,88 @@
         <p class="intro-kicker">COLOR EDITING PORTFOLIO</p>
         <h1>Where Every Frame Finds Its Pulse</h1>
         <p>Scroll deeper and watch raw shots evolve into bold, cinematic stories.</p>
+    </section>
+
+    <section class="portal" id="portal" hidden>
+        <div class="portal-backdrop" id="portal-backdrop" aria-hidden="true"></div>
+        <article class="portal-sheet" role="dialog" aria-modal="true" aria-labelledby="portal-title">
+            <div class="portal-head">
+                <p class="portal-kicker">ARCHIVE PAGES</p>
+                <h2 class="portal-title" id="portal-title">Artwork Gallery</h2>
+                <button class="portal-close" id="portal-close" type="button" aria-label="Close page">CLOSE</button>
+            </div>
+
+            <div class="portal-switch" role="tablist" aria-label="Select page">
+                <button class="portal-tab is-active" id="portal-tab-artworks" type="button" role="tab" aria-selected="true">Artworks</button>
+                <button class="portal-tab" id="portal-tab-contact" type="button" role="tab" aria-selected="false">Contact</button>
+            </div>
+
+            <section class="portal-view" id="portal-view-artworks" role="tabpanel">
+                <p class="portal-note">Normal gallery mode. Browse your work without tunnel motion.</p>
+                <div class="portal-gallery" id="portal-gallery"></div>
+            </section>
+
+            <section class="portal-view" id="portal-view-contact" role="tabpanel" hidden>
+                <p class="portal-note">Send your project brief and lock your collaboration slot.</p>
+                <form class="contact-form contact-form--panel" data-contact-form novalidate>
+                    <div class="contact-grid">
+                        <label class="contact-field">
+                            <span>Name / Studio</span>
+                            <input type="text" name="name" autocomplete="name" required placeholder="Your name or studio">
+                        </label>
+                        <label class="contact-field">
+                            <span>Email</span>
+                            <input type="email" name="email" autocomplete="email" required placeholder="you@brand.com">
+                        </label>
+                    </div>
+
+                    <div class="contact-grid contact-grid--meta">
+                        <label class="contact-field">
+                            <span>Project Type</span>
+                            <select name="projectType" required>
+                                <option value="" selected disabled>Select one</option>
+                                <option>Music video</option>
+                                <option>Commercial</option>
+                                <option>Social campaign</option>
+                                <option>Portrait edit</option>
+                                <option>Other</option>
+                            </select>
+                        </label>
+                        <label class="contact-field">
+                            <span>Timeline</span>
+                            <input type="text" name="timeline" required placeholder="e.g. 2 weeks">
+                        </label>
+                    </div>
+
+                    <label class="contact-field contact-field--message">
+                        <span>Creative Brief</span>
+                        <textarea name="message" rows="4" required placeholder="Mood, references, deliverables, and vibe direction."></textarea>
+                    </label>
+
+                    <div class="contact-actions">
+                        <button class="contact-submit" type="submit">Transmit Brief</button>
+                        <a class="contact-direct" href="mailto:your-email@example.com">Direct Email</a>
+                    </div>
+
+                    <p class="contact-status" data-contact-status aria-live="polite"></p>
+                </form>
+            </section>
+
+            <section class="artwork-lightbox" id="artwork-lightbox" hidden>
+                <div class="artwork-lightbox-backdrop" id="artwork-lightbox-backdrop" aria-hidden="true"></div>
+                <figure class="artwork-lightbox-figure" role="dialog" aria-modal="true" aria-labelledby="artwork-lightbox-title">
+                    <button class="artwork-lightbox-close" id="artwork-lightbox-close" type="button" aria-label="Close artwork">CLOSE</button>
+                    <div class="artwork-lightbox-media">
+                        <img class="artwork-lightbox-image" id="artwork-lightbox-image" src="" alt="">
+                    </div>
+                    <figcaption class="artwork-lightbox-meta">
+                        <p class="artwork-lightbox-tag" id="artwork-lightbox-tag"></p>
+                        <h3 class="artwork-lightbox-title" id="artwork-lightbox-title"></h3>
+                        <p class="artwork-lightbox-subtitle" id="artwork-lightbox-subtitle"></p>
+                    </figcaption>
+                </figure>
+            </section>
+        </article>
     </section>
 
     <div id="scroll-proxy" aria-hidden="true"></div>
