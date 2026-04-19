@@ -727,9 +727,9 @@ body.portal-open {
     left: 16px;
     z-index: 34;
     display: inline-grid;
-    gap: 6px;
-    padding: 12px 14px;
-    border-radius: 12px;
+    gap: 8px;
+    padding: 14px 17px;
+    border-radius: 14px;
     border: 1px solid rgba(255, 64, 77, 0.46);
     background: linear-gradient(155deg, rgba(16, 4, 6, 0.84), rgba(5, 1, 2, 0.92));
 }
@@ -737,14 +737,14 @@ body.portal-open {
 .hud-title {
     margin: 0;
     font-family: var(--font-display);
-    font-size: 1.12rem;
+    font-size: 1.24rem;
     letter-spacing: 0.06em;
     color: #ffd1d1;
 }
 
 .hud-links {
     display: flex;
-    gap: 8px;
+    gap: 10px;
 }
 
 .hud-link {
@@ -752,8 +752,8 @@ body.portal-open {
     background: rgba(11, 3, 4, 0.62);
     color: #f7ccc3;
     border-radius: 999px;
-    padding: 7px 10px;
-    font: 700 0.55rem var(--font-tech);
+    padding: 8px 12px;
+    font: 700 0.58rem var(--font-tech);
     letter-spacing: 0.14em;
     text-transform: uppercase;
     cursor: pointer;
@@ -769,7 +769,7 @@ body.portal-open {
 .hud-meta {
     display: flex;
     gap: 12px;
-    font: 0.62rem var(--font-tech);
+    font: 0.67rem var(--font-tech);
     letter-spacing: 0.1em;
     color: #c39d94;
     text-transform: uppercase;
@@ -885,7 +885,7 @@ body.portal-open {
     .hud {
         top: 10px;
         left: 10px;
-        padding: 10px 12px;
+        padding: 11px 13px;
     }
 
     .hud-links {
@@ -893,7 +893,7 @@ body.portal-open {
     }
 
     .hud-link {
-        padding: 6px 9px;
+        padding: 7px 10px;
     }
 
     .sound-toggle {

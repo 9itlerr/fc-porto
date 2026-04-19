@@ -33,11 +33,11 @@ const ENTRY_OFFSET = 1000;
 const SEGMENT_SPACING = 760;
 const SEGMENT_LOOKAHEAD = 1400;
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const SCROLL_SMOOTHING = prefersReducedMotion ? 0.42 : 0.2;
-const POINTER_SMOOTHING = prefersReducedMotion ? 0.38 : 0.24;
-const RENDER_EPSILON = 0.28;
-const POINTER_EPSILON = 0.0032;
-const FOCUS_EPSILON = 14;
+const SCROLL_SMOOTHING = prefersReducedMotion ? 0.44 : 0.24;
+const POINTER_SMOOTHING = prefersReducedMotion ? 0.4 : 0.28;
+const RENDER_EPSILON = 0.36;
+const POINTER_EPSILON = 0.0045;
+const FOCUS_EPSILON = 18;
 const MAX_SEGMENTS = 42;
 const SWAY_X_INTENSITY = 48;
 const SWAY_Y_INTENSITY = 34;
@@ -168,6 +168,7 @@ const state = {
     pointerTargetX: 0,
     pointerTargetY: 0,
     maxDepth: 0,
+    maxScroll: 1,
     firstFrameDepth: ENTRY_OFFSET,
     frameData: [],
     focusDepth: Number.NaN
@@ -582,7 +583,10 @@ function initTunnelSegments() {
 function setScrollProxyHeight() {
     const minHeight = Math.round(window.innerHeight * 8);
     const desiredHeight = Math.round(state.maxDepth * 1.22);
-    scrollProxy.style.height = `${Math.max(minHeight, desiredHeight)}px`;
+    const height = Math.max(minHeight, desiredHeight);
+
+    scrollProxy.style.height = `${height}px`;
+    state.maxScroll = Math.max(1, height - window.innerHeight);
 }
 
 function updateFrameFocus(currentDepth) {
@@ -621,8 +625,7 @@ function render() {
     state.pointerX += (state.pointerTargetX - state.pointerX) * POINTER_SMOOTHING;
     state.pointerY += (state.pointerTargetY - state.pointerY) * POINTER_SMOOTHING;
 
-    const maxScroll = Math.max(1, scrollProxy.offsetHeight - window.innerHeight);
-    const ratio = 1 - clamp(state.currentScroll / maxScroll, 0, 1);
+    const ratio = 1 - clamp(state.currentScroll / state.maxScroll, 0, 1);
     const currentDepth = ratio * state.maxDepth;
     const path = getPathAtZ(-currentDepth);
 
@@ -844,8 +847,7 @@ function init() {
     setScrollProxyHeight();
     setPortalPage('artworks');
 
-    const maxScroll = Math.max(0, scrollProxy.offsetHeight - window.innerHeight);
-    window.scrollTo(0, maxScroll);
+    window.scrollTo(0, state.maxScroll);
 
     updateFrameFocus(0);
     state.focusDepth = 0;
