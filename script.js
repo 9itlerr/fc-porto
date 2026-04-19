@@ -23,6 +23,10 @@ const SWAY_X_INTENSITY = 48;
 const SWAY_Y_INTENSITY = 34;
 let rafHandle = 0;
 
+function clamp(value, min, max) {
+    return Math.min(Math.max(value, min), max);
+}
+
 const entries = [
     {
         title: '3aya Portrait',
@@ -323,7 +327,7 @@ function render() {
     state.pointerY += (state.pointerTargetY - state.pointerY) * POINTER_SMOOTHING;
 
     const maxScroll = Math.max(1, scrollProxy.offsetHeight - window.innerHeight);
-    const ratio = Math.min(Math.max(state.currentScroll / maxScroll, 0), 1);
+    const ratio = 1 - clamp(state.currentScroll / maxScroll, 0, 1);
     const currentDepth = ratio * state.maxDepth;
     const path = getPathAtZ(-currentDepth);
 
@@ -477,6 +481,10 @@ function init() {
     positionFrames();
     initTunnelSegments();
     setScrollProxyHeight();
+
+    const maxScroll = Math.max(0, scrollProxy.offsetHeight - window.innerHeight);
+    window.scrollTo(0, maxScroll);
+
     updateFrameFocus(0);
     state.focusDepth = 0;
 
