@@ -3,47 +3,41 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>THE TUNNEL</title>
+    <title>Red Tunnel Edit Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Sora:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <div class="noise-layer" aria-hidden="true"></div>
 
-    <nav id="hud-nav">
-        <a href="#home">[ENTRY]</a>
-        <a href="#tunnel">[THE_TUNNEL]</a>
-        <a href="#catalyst">[THE_CATALYST]</a>
-    </nav>
+    <header class="hud">
+        <p class="hud-title">RED TUNNEL ARCHIVE</p>
+        <div class="hud-meta">
+            <span>DEPTH <strong id="depth-counter">00000</strong></span>
+            <span>FRAME <strong id="frame-counter">01</strong>/<strong id="frame-total">00</strong></span>
+        </div>
+    </header>
 
-    <section id="home" class="screen">
-        <h1 style="color:var(--accent-red); letter-spacing:10px;">THE TUNNEL</h1>
+    <button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="false">SOUND OFF</button>
+
+    <section class="intro" id="intro">
+        <p class="intro-kicker">COLOR EDITING PORTFOLIO</p>
+        <h1>Where Every Frame Finds Its Pulse</h1>
+        <p>Scroll deeper and watch raw shots evolve into bold, cinematic stories.</p>
     </section>
 
-    <section id="tunnel">
-        <div class="vision-wrapper">
-            <div class="image-container">
-                <img src="IMG_7379.jpg" class="source-img">
-                <img src="3aya.jpg" class="vision-img">
-            </div>
-            <div class="caption">VISION_01 // [3AYA]</div>
-        </div>
+    <div id="scroll-proxy" aria-hidden="true"></div>
 
-        <div class="vision-wrapper">
-            <div class="image-container">
-                <img src="IMG_20251228_101150.jpg" class="source-img">
-                <img src="zab w akhw.jpg" class="vision-img">
-            </div>
-            <div class="caption">VISION_02 // [ADEM]</div>
+    <main class="viewport" aria-label="3D red tunnel with image edits">
+        <div class="tunnel-system" id="tunnel-system">
+            <div class="tunnel-segments" id="tunnel-segments" aria-hidden="true"></div>
+            <div class="frames-container" id="frames-container"></div>
         </div>
+    </main>
 
-        <div class="vision-wrapper">
-            <img src="ons.jpg" style="width:100%;">
-            <div class="caption">VISION_03 // [ONS]</div>
-        </div>
-    </section>
-
-    <section id="catalyst" class="screen">
-        <h2>THE_CATALYST</h2>
-    </section>
+    <div class="vignette" aria-hidden="true"></div>
 
     <script src="script.js"></script>
 </body>
